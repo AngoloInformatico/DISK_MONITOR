@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <title>Disk Monitor — Diagnostica & Monitoraggio Storage</title>
+    <script>
+      try {
+        if (localStorage.getItem('disk_monitor_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#f3f1ff] text-slate-900 dark:bg-[#0e0c1f] dark:text-slate-100 antialiased selection:bg-indigo-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Cartella di lavoro locale (file non necessari su GitHub)
+Codex_Work/
+
+# Build & Eseguibili compilati
+dist/
+build/
+*.spec
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+backend/.venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Dati locali, DB SQLite, Log e Segreti
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.log
+backend/data/*.db
+
+# OS & Editor
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+pyrightconfig.json

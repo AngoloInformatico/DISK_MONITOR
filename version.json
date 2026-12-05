@@ -1,0 +1,25 @@
+{
+  "name": "Disk Monitor",
+  "version": "0.1.10",
+  "source_hash": "ec28148593862c8044561c207b66cee5563ba6a6a3ff35b379e3b796ba86f02a",
+  "updated_at": "2026-12-05T08:35:06.892330Z",
+  "copyright": {
+    "author": "Alex Lignola",
+    "year": 2026,
+    "notice": "Created by Alex Lignola - © 2026 DISK MONITOR - All rights reserved.",
+    "links": [
+      {
+        "label": "YouTube — @AngoloInformatico",
+        "url": "https://www.youtube.com/@AngoloInformatico"
+      },
+      {
+        "label": "GitHub — AngoloInformatico",
+        "url": "https://github.com/AngoloInformatico"
+      },
+      {
+        "label": "GitHub Repositories",
+        "url": "https://github.com/AngoloInformatico?tab=repositories"
+      }
+    ]
+  }
+}

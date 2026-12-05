@@ -1,0 +1,9 @@
+#!/bin/sh
+# Aggiorna automaticamente version.json e frontend/package.json se i sorgenti sono cambiati
+PYTHON_BIN="./backend/.venv/Scripts/python.exe"
+if [ ! -f "$PYTHON_BIN" ]; then
+  PYTHON_BIN="python"
+fi
+
+"$PYTHON_BIN" version_manager.py
+git add version.json frontend/package.json 2>/dev/null || true
