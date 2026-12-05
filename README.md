@@ -1,16 +1,18 @@
-# Disk Monitor — WebApp & Desktop Suite per Monitoraggio S.M.A.R.T. (Windows 11)
+<div align="center">
 
-<p align="center">
-  <img src="ICON/icon.png" alt="Disk Monitor Logo" width="96" />
-</p>
+<img src="ICON/icon.png" alt="Disk Monitor Logo" width="104" />
 
-<p align="center">
+# Disk Monitor
+
+**WebApp & Desktop Suite per il monitoraggio S.M.A.R.T. e la diagnostica storage su Windows 11**
+
+<p>
   <img src="https://img.shields.io/badge/Version-v0.1.10-6366f1?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/OS-Windows%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 11" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-LICENSE-4f46e5?style=for-the-badge" alt="License" /></a>
 </p>
 
-<p align="center">
+<p>
   <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
@@ -21,41 +23,161 @@
   <img src="https://img.shields.io/badge/PyInstaller-Standalone%20EXE-FFCA28?style=flat-square&logo=python&logoColor=black" alt="PyInstaller" />
 </p>
 
-Applicazione Web & Desktop standalone per **Windows 11** (FastAPI + React + Tailwind CSS + SQLite) progettata per il **monitoraggio in tempo reale**, l'**analisi S.M.A.R.T.** e la **diagnostica hardware** di HDD, SSD SATA, SSD NVMe M.2, unità USB e condivisioni di rete.
+<p>
+  <a href="#-screenshot">Screenshot</a> •
+  <a href="#-funzionalità-principali">Funzionalità</a> •
+  <a href="#-installazione-e-avvio-su-windows-11">Installazione</a> •
+  <a href="#-compilazione-eseguibile-standalone">Compilazione EXE</a> •
+  <a href="#-gestione-automatica-della-versione">Versioning</a> •
+  <a href="#-licenza--copyright">Licenza</a>
+</p>
+
+</div>
 
 ---
 
-## Screenshot
+## 📸 Screenshot
 
-### Modalità Dark
-![Disk Monitor — Dark Mode](ScreenShot/dark-mode.png)
-
-### Modalità Light
-![Disk Monitor — Light Mode](ScreenShot/light-mode.png)
-
----
-
-## Funzionalità Principali
-
-- **Motore Hardware Windows 11 & Modalità Demo:**
-  - Lettura nativa tramite **PowerShell CIM** (`Get-PhysicalDisk`, `Get-Partition`, `Get-Volume`), **WMI S.M.A.R.T.** e integrazione opzionale con `smartctl` (`smartmontools`) per telemetria avanzata.
-  - **Modalità Demo/Mock:** attivabile e disattivabile con un clic dalla barra superiore per testare l'interfaccia in totale sicurezza senza privilegi amministrativi o dischi danneggiati reali.
-- **Advisor "Human-Friendly" in Italiano:**
-  - Semaforo di stato (**OTTIMO**, **ATTENZIONE**, **PERICOLO**, **CRITICO**).
-  - Spiegazione chiara dei parametri critici (`Current_Pending_Sector`, `Reallocated_Sector_Ct`, `Offline_Uncorrectable`, `UDMA_CRC_Error_Count`, `Media_Errors`, temperatura).
-  - Box **"Cosa Devi Fare Ora"** con azioni prioritizzate e stima rischio.
-- **Suite di Test con Avanzamento Live (SSE):**
-  - Test S.M.A.R.T. Rapido/Approfondito, Benchmark prestazioni lettura, verifica superficie e deframmentazione HDD Windows.
-- **Grafici Storici & Monitoraggio Termico:** andamento 24h, 7 giorni e 30 giorni di Temperatura e Salute salvato in SQLite.
-- **Notifiche Proattive:** Email (SMTP), Telegram Bot, Discord Webhook e Browser Push con soglie termiche configurabili.
-- **Pianificatore Automatico (Scheduler):** programmazione di scansioni e test periodici in background.
-- **Integrazione Desktop Windows 11 & System Tray:** avvio silenzioso in System Tray, riduzione a icona alla chiusura della finestra e avvio automatico con Windows.
-- **Report Professionali:** esportazione 1-clic in **PDF**, **JSON** e **CSV**.
-- **Glossario Interattivo (`?`):** tooltip e modale di ricerca per tutti i termini tecnici S.M.A.R.T.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>🌙 Modalità Dark</strong><br /><br />
+      <img src="ScreenShot/dark-mode.png" alt="Disk Monitor — Dark Mode" />
+    </td>
+    <td align="center" width="50%">
+      <strong>☀️ Modalità Light</strong><br /><br />
+      <img src="ScreenShot/light-mode.png" alt="Disk Monitor — Light Mode" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Struttura del Progetto
+## ✨ Funzionalità Principali
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🖥️ Motore Hardware Windows 11 & Demo</h3>
+      Lettura nativa tramite <strong>PowerShell CIM</strong> (<code>Get-PhysicalDisk</code>, <code>Get-Partition</code>, <code>Get-Volume</code>), <strong>WMI S.M.A.R.T.</strong> e integrazione con <code>smartctl</code>.<br /><br />
+      <strong>Modalità Demo/Mock</strong> attivabile con 1 clic per testare la UI in totale sicurezza senza privilegi amministrativi o dischi danneggiati reali.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧠 Advisor "Human-Friendly" in Italiano</h3>
+      Semaforo immediato: 🟢 <strong>OTTIMO</strong> • 🟡 <strong>ATTENZIONE</strong> • 🟠 <strong>PERICOLO</strong> • 🔴 <strong>CRITICO</strong>.<br /><br />
+      Traduce parametri critici (<code>Current_Pending_Sector</code>, <code>Reallocated_Sector_Ct</code>, <code>Offline_Uncorrectable</code>, <code>UDMA_CRC_Error_Count</code>, <code>Media_Errors</code>) nel box <strong>"Cosa Devi Fare Ora"</strong> con azioni prioritizzate.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧪 Suite di Test Live (SSE)</h3>
+      Test S.M.A.R.T. Rapido e Approfondito, Benchmark velocità di lettura, verifica superficie e deframmentazione HDD Windows con log e barra di avanzamento in tempo reale.
+    </td>
+    <td width="50%" valign="top">
+      <h3>📈 Grafici Storici & Monitoraggio Termico</h3>
+      Storico <strong>24 ore, 7 giorni e 30 giorni</strong> di temperatura e salute salvato automaticamente in <strong>SQLite</strong>, con filtri rapidi cliccabili direttamente dalle card KPI.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔔 Notifiche Proattive & Registro Avvisi</h3>
+      Avvisi automatici via <strong>Email (SMTP)</strong>, <strong>Telegram Bot</strong>, <strong>Discord Webhook</strong> e <strong>Browser Push</strong> con soglie termiche personalizzabili e gestione cronologia avvisi.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗓️ Pianificatore Automatico (Scheduler)</h3>
+      Pianificazione di scansioni e test diagnostici periodici in background con invio automatico del riepilogo su Telegram al termine del test.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🪟 Integrazione Desktop & System Tray</h3>
+      Eseguibile standalone <code>DiskMonitor.exe</code> con icona in <strong>System Tray</strong>, riduzione a icona alla chiusura della finestra, avvio automatico con Windows e installazione automatica di <code>smartmontools</code> al primo utilizzo.
+    </td>
+    <td width="50%" valign="top">
+      <h3>📄 Report Professionali & Glossario S.M.A.R.T.</h3>
+      Esportazione 1-clic in <strong>PDF</strong>, <strong>JSON</strong> e <strong>CSV</strong>, più un <strong>Glossario Interattivo (?)</strong> integrato con tooltip e ricerca su tutti i termini tecnici S.M.A.R.T.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 💻 Installazione e Avvio su Windows 11
+
+### Requisiti
+
+| Componente | Versione / Dettagli | Obbligatorio |
+| :--- | :--- | :---: |
+| **Sistema Operativo** | Windows 11 (64-bit) | ✅ Sì |
+| **Python** | 3.11+ *(non richiesto se usi `DiskMonitor.exe`)* | 🛠️ Solo sviluppo |
+| **Node.js** | 20+ *(non richiesto se usi `DiskMonitor.exe`)* | 🛠️ Solo sviluppo |
+| **smartmontools** (`smartctl`) | Installato **automaticamente al primo avvio** di `DiskMonitor.exe` via `winget` | ⚡ Automatico |
+
+> [!TIP]
+> Se vuoi usare l'app su altri PC Windows 11 **senza installare Python né Node.js**, scarica direttamente **`DiskMonitor.exe`** dalla sezione **Releases** di GitHub.
+
+### Avvio in Modalità Sviluppo
+
+1. **Avvia il Backend** *(in PowerShell come Amministratore per la modalità Hardware Reale)*:
+   ```powershell
+   cd backend
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   uvicorn app.main:app --host 127.0.0.1 --port 8005
+   ```
+
+2. **Avvia il Frontend** in un secondo terminale PowerShell:
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+3. Apri il browser su **`http://localhost:5173`**.
+
+---
+
+## 📦 Compilazione Eseguibile Standalone
+
+```powershell
+.\backend\.venv\Scripts\python.exe GeneraExe.py
+```
+
+Lo script esegue automaticamente:
+1. Verifica e sincronizzazione della versione da [`version.json`](version.json).
+2. Compilazione di produzione del frontend React/Vite (`frontend/dist`).
+3. Generazione di **`dist\DiskMonitor.exe`** con icona, System Tray, privilegi UAC e metadati di versione Windows incorporati.
+
+---
+
+## 🔢 Gestione Automatica della Versione
+
+La versione è centralizzata in [`version.json`](version.json) e propagata automaticamente a tutto il progetto tramite [`version_manager.py`](version_manager.py):
+
+| Destinazione | Propagazione Automatica |
+| :--- | :--- |
+| **Backend FastAPI** | `backend/app/version.py` (`/api/health`, `/api/system/version`) |
+| **Frontend React / Vite** | `frontend/src/version.ts`, `frontend/package.json`, sidebar e vista Copyright |
+| **Desktop Launcher & Tray** | `desktop_launcher.py` (tooltip e menu System Tray) |
+| **Eseguibile Windows** | Metadati `FileVersion`, `ProductVersion` e `LegalCopyright` in `DiskMonitor.exe` |
+| **Documentazione** | Badge versione in cima a questo `README.md` |
+
+> [!NOTE]
+> Ad ogni modifica dei sorgenti la versione avanza automaticamente (`0.1.6` → `0.1.7` → `0.1.10`, ecc.). Se `GeneraExe.py` viene rieseguito più volte **senza modificare i sorgenti**, l'eseguibile mantiene esattamente la versione corrente.
+
+Per attivare l'avanzamento automatico anche su ogni `git commit`:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+---
+
+## 📂 Struttura del Progetto
+
+<details>
+<summary><strong>Espandi l'albero completo dei file</strong></summary>
 
 ```text
 DISK MONITOR/
@@ -91,67 +213,28 @@ DISK MONITOR/
 └── README.md
 ```
 
----
-
-## Installazione e Avvio su Windows 11
-
-### Requisiti
-- **Windows 11** (64-bit)
-- **Python 3.11+**
-- **Node.js 20+** (per compilare o avviare il frontend React/Vite)
-- **smartmontools (`smartctl`)**: installato **automaticamente in background al primo avvio** di `DiskMonitor.exe` tramite `winget` (oppure manualmente in sviluppo con `winget install smartmontools.smartmontools`).
-
-### 1. Avvio in Modalità Sviluppo
-
-1. **Avvia il Backend** (in PowerShell; usa *Esegui come Amministratore* per la modalità Hardware Reale):
-
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --host 127.0.0.1 --port 8005
-```
-
-2. **Avvia il Frontend** in un altro terminale PowerShell:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Apri il browser su `http://localhost:5173`.
-
-### 2. Compilazione Eseguibile Standalone (`DiskMonitor.exe`)
-
-```powershell
-.\backend\.venv\Scripts\python.exe GeneraExe.py
-```
-
-Lo script compila automaticamente il frontend React/Vite e genera `dist\DiskMonitor.exe` con icona, System Tray, privilegi amministrativi UAC e metadati di versione sincronizzati da [`version.json`](version.json).
+</details>
 
 ---
 
-## Gestione Automatica della Versione
+## © Licenza & Copyright
 
-La versione dell'applicazione è memorizzata in [`version.json`](version.json) e viene propagata automaticamente a tutti i moduli (backend, frontend, `package.json`, launcher System Tray, metadati di `DiskMonitor.exe` e badge di questo `README.md`):
-
-- Ad ogni modifica dei file sorgenti, eseguendo `python version_manager.py` o `python GeneraExe.py`, la versione avanza automaticamente (`0.1.6` → `0.1.7`, ecc.).
-- Se `GeneraExe.py` viene rieseguito più volte senza modificare i sorgenti, l'eseguibile mantiene esattamente la versione corrente.
-- Per attivare l'avanzamento automatico anche su ogni `git commit`:
-  ```powershell
-  git config core.hooksPath .githooks
-  ```
-
----
-
-## Licenza & Copyright
+<div align="center">
 
 Questo progetto è distribuito secondo i termini del file **[LICENSE](LICENSE)**.
 
 **Created by Alex Lignola - © 2026 DISK MONITOR - All rights reserved.**
 
-- YouTube: https://www.youtube.com/@AngoloInformatico
-- GitHub: https://github.com/AngoloInformatico
-- Repository GitHub: https://github.com/AngoloInformatico?tab=repositories
+<p>
+  <a href="https://www.youtube.com/@AngoloInformatico">
+    <img src="https://img.shields.io/badge/YouTube-@AngoloInformatico-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" />
+  </a>
+  <a href="https://github.com/AngoloInformatico">
+    <img src="https://img.shields.io/badge/GitHub-AngoloInformatico-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="https://github.com/AngoloInformatico?tab=repositories">
+    <img src="https://img.shields.io/badge/GitHub-Repositories-4f46e5?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repositories" />
+  </a>
+</p>
+
+</div>
